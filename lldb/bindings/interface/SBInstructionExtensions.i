@@ -12,11 +12,11 @@ STRING_EXTENSION_OUTSIDE(SBInstruction)
             return self.GetByteSize()
 
         def __mnemonic_property__ (self):
-            return self.GetMnemonic (target)
+            return self.GetMnemonic (target or SBTarget())
         def __operands_property__ (self):
-            return self.GetOperands (target)
+            return self.GetOperands (target or SBTarget())
         def __comment_property__ (self):
-            return self.GetComment (target)
+            return self.GetComment (target or SBTarget())
         def __file_addr_property__ (self):
             return self.GetAddress ().GetFileAddress()
         def __load_adrr_property__ (self):

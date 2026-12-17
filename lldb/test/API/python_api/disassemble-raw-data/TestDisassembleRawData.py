@@ -40,6 +40,16 @@ class DisassembleRawDataTestCase(TestBase):
 
         inst = insts.GetInstructionAtIndex(0)
 
+        original_target = lldb.target
+        lldb.target = None
+        try:
+            empty_target = lldb.SBTarget()
+            self.assertEqual(inst.mnemonic, inst.GetMnemonic(empty_target))
+            self.assertEqual(inst.operands, inst.GetOperands(empty_target))
+            self.assertEqual(inst.comment, inst.GetComment(empty_target))
+        finally:
+            lldb.target = original_target
+
         if self.TraceOn():
             print()
             print("Raw bytes:    ", [hex(x) for x in raw_bytes])
