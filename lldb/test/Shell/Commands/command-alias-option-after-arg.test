@@ -1,0 +1,4 @@
+# RUN: %lldb -b -o 'command alias show_var frame variable var -s' \
+# RUN:   -o 'help show_var' | FileCheck %s
+
+# CHECK: 'show_var' is an abbreviation for 'frame variable -s var'

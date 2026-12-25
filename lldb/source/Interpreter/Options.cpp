@@ -899,15 +899,14 @@ FindArgumentIndexForOption(const Args &args, const Option &long_option) {
       llvm::formatv("--{0}", long_option.definition->long_option).str();
   for (const auto &entry : llvm::enumerate(args)) {
     llvm::StringRef arg = entry.value().ref();
+    if (!arg.starts_with(short_opt) && !arg.starts_with(long_opt))
+      continue;
     size_t idx = entry.index();
     if (long_option.definition->option_has_arg == OptionParser::eNoArgument)
       return {idx, std::nullopt};
-    size_t val_idx;
-    if (arg == short_opt || arg.starts_with(long_opt))
-      val_idx = idx + 1;
-    else if (arg.starts_with(short_opt))
-      val_idx = idx;
-    return {idx, val_idx};
+    if (arg == short_opt || arg == long_opt)
+      return {idx, idx + 1};
+    return {idx, idx};
   }
 
   return {std::nullopt, std::nullopt};
